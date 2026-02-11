@@ -1,0 +1,16 @@
+<div class="stats-grid">
+  <div class="stat-card" *ngFor="let card of cards" [class]="card.color">
+    <div class="stat-header">
+      <span class="stat-title">{{ card.title }}</span>
+      <div class="stat-icon">
+        <i class="fas {{ card.icon }}"></i>
+      </div>
+    </div>
+    <div class="stat-value">{{ card.value }}</div>
+    <div class="stat-progress" *ngIf="card.showProgress">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="card.progress"></div>
+      </div>
+    </div>
+  </div>
+</div>

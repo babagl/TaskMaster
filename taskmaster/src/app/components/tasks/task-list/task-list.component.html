@@ -1,0 +1,91 @@
+<div class="task-list-container">
+  <!-- Filtres et recherche -->
+  <div class="filters-bar">
+    <div class="filter-buttons">
+      <button 
+        class="btn btn-sm"
+        [class.btn-primary]="filter === 'toutes'"
+        [class.btn-secondary]="filter !== 'toutes'"
+        (click)="setFilter('toutes')"
+      >
+        <i class="fas fa-list-check"></i>
+        Toutes
+        <span class="badge">{{ stats.total }}</span>
+      </button>
+      
+      <button 
+        class="btn btn-sm"
+        [class.btn-primary]="filter === 'en-cours'"
+        [class.btn-secondary]="filter !== 'en-cours'"
+        (click)="setFilter('en-cours')"
+      >
+        <i class="fas fa-clock"></i>
+        En cours
+        <span class="badge">{{ stats.enCours }}</span>
+      </button>
+      
+      <button 
+        class="btn btn-sm"
+        [class.btn-success]="filter === 'termine'"
+        [class.btn-secondary]="filter !== 'termine'"
+        (click)="setFilter('termine')"
+      >
+        <i class="fas fa-check-circle"></i>
+        Terminées
+        <span class="badge">{{ stats.termines }}</span>
+      </button>
+
+      <button 
+        class="btn btn-ghost btn-sm"
+        *ngIf="hasActiveFilters"
+        (click)="clearFilters()"
+      >
+        <i class="fas fa-times"></i>
+        Réinitialiser
+      </button>
+    </div>
+
+    <div class="search-sort">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input 
+          type="text" 
+          placeholder="Rechercher une tâche..."
+          [(ngModel)]="searchQuery"
+        >
+      </div>
+      
+      <select class="sort-select" [(ngModel)]="sort" (change)="setSort(sort)">
+        <option value="date-asc">Date croissante</option>
+        <option value="date-desc">Date décroissante</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Liste des tâches -->
+  <div class="tasks-grid" *ngIf="filteredTasks.length > 0">
+    <app-task-card 
+      *ngFor="let task of filteredTasks; trackBy: trackByTaskId"
+      [task]="task"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (toggleStatus)="onToggleStatus($event)"
+      class="animate-fade-in"
+    ></app-task-card>
+  </div>
+
+  <!-- État vide -->
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    <div class="empty-icon">
+      <i class="fas fa-clipboard-list"></i>
+    </div>
+    <h3>{{ searchQuery ? 'Aucune tâche trouvée' : 'Aucune tâche' }}</h3>
+    <p>{{ searchQuery ? 'Essayez de modifier votre recherche' : 'Commencez par ajouter une nouvelle tâche' }}</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="list-footer" *ngIf="filteredTasks.length > 0">
+    Affichage de {{ filteredTasks.length }} tâche{{ filteredTasks.length > 1 ? 's' : '' }}
+    <span *ngIf="filter !== 'toutes'"> sur {{ allTasks.length }} au total</span>
+  </div>
+</div>
